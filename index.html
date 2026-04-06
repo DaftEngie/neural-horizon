@@ -1800,20 +1800,22 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source: 'landing-page' })
       });
-      btn.textContent = '✓ You\'re in!';
+      btn.textContent = '✓ Taking you to the latest issue…';
       btn.style.background = '#1AAA70';
       btn.style.opacity = '1';
       input.value = '';
       input.placeholder = 'See you Monday!';
       const sc = document.getElementById('subCount');
       if (sc) { const n = parseInt(sc.textContent) || 0; sc.textContent = (n + 1).toString(); }
+      setTimeout(() => { window.location.href = 'nh-reader.html'; }, 1200);
     } catch(e) {
       // Show success anyway — webhook may not be live yet
-      btn.textContent = '✓ You\'re in!';
+      btn.textContent = '✓ Taking you to the latest issue…';
       btn.style.background = '#1AAA70';
       btn.style.opacity = '1';
       input.value = '';
       input.placeholder = 'See you Monday!';
+      setTimeout(() => { window.location.href = 'nh-reader.html'; }, 1200);
     }
   }
 
