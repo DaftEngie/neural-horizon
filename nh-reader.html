@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neural Horizon — Read</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500;600&display=swap">
+<style>
+  :root {
+    --navy:#04060C; --navy-mid:#080B12; --navy-light:#0E1520;
+    --blue:#3A8EF6; --teal:#1ABDB5; --violet:#7B5CF0;
+    --green:#1AAA70; --amber:#E8A040; --mandarina:#D4581E;
+    --cream:#F2EDE4; --cream-dim:#C8BFB0;
+    --serif:"Fraunces",serif; --mono:"JetBrains Mono",monospace; --sans:"Outfit",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--navy);color:var(--cream);font-family:var(--sans);overflow-x:hidden;cursor:none}
+  .cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--blue);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s}
+  .cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1px solid rgba(58,142,246,.35);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .1s ease-out,width .25s,height .25s}
+  body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.08'/%3E%3C/svg%3E");pointer-events:none;z-index:100;mix-blend-mode:screen;opacity:.5}
+
+  /* PUB HEADER */
+  .pub-header{border-bottom:1px solid rgba(242,237,228,.07);padding:0 48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;position:sticky;top:0;z-index:200;background:rgba(4,6,12,.92);backdrop-filter:blur(16px)}
+  .pub-nav-left{display:flex;gap:28px}
+  .pub-nav-left a,.pub-nav-right a{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+  .pub-nav-left a:hover,.pub-nav-right a:hover,.pub-nav-left a.active{color:var(--cream)}
+  .pub-logo{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+  .pub-logo-name{font-family:var(--serif);font-size:17px;font-weight:300;color:var(--cream);letter-spacing:.01em}
+  .pub-nav-right{display:flex;gap:20px;justify-content:flex-end;align-items:center}
+  .sub-btn-sm{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--cream);padding:7px 16px;border-radius:3px;text-decoration:none;transition:background .2s}
+  .sub-btn-sm:hover{background:var(--blue);color:#fff}
+
+  /* ISSUE BANNER */
+  .issue-banner{padding:56px 48px 40px;border-bottom:1px solid rgba(242,237,228,.06);position:relative;overflow:hidden;min-height:180px}
+  .issue-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(58,142,246,.07) 0%,transparent 60%),radial-gradient(ellipse at 15% 80%,rgba(212,88,30,.08) 0%,transparent 50%);pointer-events:none}
+  .issue-eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+  .issue-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--mandarina);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+  .issue-eyebrow-sep{color:rgba(200,191,176,.2)}
+  .issue-headline{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3.5vw,46px);line-height:1.1;letter-spacing:-.02em;color:var(--cream);max-width:760px;margin-bottom:14px;position:relative}
+  .issue-preview-text{font-family:var(--sans);font-size:16px;font-weight:300;color:var(--cream-dim);line-height:1.6;max-width:600px;margin-bottom:24px;position:relative}
+  .issue-tags{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+  .tag-pill{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+  .tag-tool{background:rgba(26,189,181,.1);color:var(--teal);border:1px solid rgba(26,189,181,.2)}
+  .tag-skill{background:rgba(123,92,240,.1);color:var(--violet);border:1px solid rgba(123,92,240,.2)}
+  .tag-auto{background:rgba(26,170,112,.1);color:var(--green);border:1px solid rgba(26,170,112,.2)}
+  .tag-meta{background:rgba(242,237,228,.04);color:var(--cream-dim);border:1px solid rgba(242,237,228,.08)}
+
+  /* EMPTY BANNER */
+  .banner-empty{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 0}
+  .banner-empty h1{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3vw,40px);color:rgba(242,237,228,.3);font-style:italic}
+
+  /* LAYOUT */
+  .main-layout{display:grid;grid-template-columns:1fr 300px;align-items:start}
+
+  /* ARTICLE READER */
+  .article-reader{padding:52px 60px 80px 48px;border-right:1px solid rgba(242,237,228,.06);min-height:60vh}
+  .skeleton{background:rgba(242,237,228,.04);border-radius:4px;animation:shimmer 1.6s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
+  .loading{display:flex;flex-direction:column;gap:14px;padding:40px 0}
+
+  .article-content h2{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--cream);margin:40px 0 12px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid rgba(242,237,228,.06)}
+  .article-content h2:first-child{margin-top:0}
+  .article-content p{font-family:var(--sans);font-size:16px;font-weight:300;line-height:1.85;color:var(--cream-dim);margin-bottom:16px}
+  .article-content strong{color:var(--cream);font-weight:500}
+  .article-content a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(58,142,246,.3);transition:color .2s}
+  .article-content a:hover{color:#7AB8FF}
+  .article-content ul,.article-content ol{padding-left:20px;margin-bottom:16px}
+  .article-content li{font-family:var(--sans);font-size:16px;font-weight:300;line-height:1.7;color:var(--cream-dim);margin-bottom:6px}
+  .article-content blockquote{border-left:2px solid var(--blue);padding:12px 20px;margin:24px 0;background:rgba(58,142,246,.05);border-radius:0 6px 6px 0}
+  .article-content blockquote p{margin:0;color:rgba(242,237,228,.6);font-style:italic}
+  .section-divider{display:flex;align-items:center;gap:14px;margin:44px 0 24px}
+  .section-divider-line{flex:1;height:1px;background:rgba(242,237,228,.06)}
+
+  .empty-state{padding:80px 0;text-align:center}
+  .empty-state-icon{font-size:32px;margin-bottom:20px;opacity:.3}
+  .empty-state h3{font-family:var(--serif);font-weight:300;font-size:24px;color:rgba(242,237,228,.4);margin-bottom:12px}
+  .empty-state p{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:rgba(200,191,176,.35);text-transform:uppercase}
+
+  .article-footer{margin-top:60px;padding-top:28px;border-top:1px solid rgba(242,237,228,.06)}
+  .article-footer-note{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--cream-dim);margin-bottom:20px;line-height:1.6}
+  .prev-next{display:flex;justify-content:space-between}
+  .prev-next a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--blue);text-decoration:none;transition:color .2s}
+  .prev-next a:hover{color:var(--cream)}
+
+  /* SIDEBAR */
+  .sidebar{padding:36px 28px;position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto}
+  .sidebar::-webkit-scrollbar{width:3px}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(242,237,228,.08);border-radius:2px}
+  .sidebar-section{margin-bottom:36px}
+  .sidebar-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .sidebar-label::before{content:"";width:14px;height:1px;background:rgba(200,191,176,.25)}
+
+  .archive-list{display:flex;flex-direction:column;gap:2px}
+  .archive-item{padding:12px 14px;border-radius:5px;cursor:pointer;transition:background .15s;border:1px solid transparent;text-decoration:none;display:block}
+  .archive-item:hover{background:rgba(14,21,32,.8);border-color:rgba(58,142,246,.1)}
+  .archive-item.active{background:rgba(58,142,246,.08);border-color:rgba(58,142,246,.2)}
+  .archive-item-num{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--blue);margin-bottom:4px}
+  .archive-item-title{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--cream);line-height:1.4}
+  .archive-item-date{font-family:var(--mono);font-size:9px;color:rgba(200,191,176,.35);margin-top:4px}
+
+  .sidebar-subscribe{padding:18px;background:rgba(58,142,246,.06);border:1px solid rgba(58,142,246,.12);border-radius:6px}
+  .sidebar-subscribe p{font-family:var(--sans);font-size:12px;font-weight:300;color:var(--cream-dim);line-height:1.5;margin-bottom:12px}
+  .sidebar-email{width:100%;padding:9px 12px;margin-bottom:8px;background:rgba(242,237,228,.05);border:1px solid rgba(242,237,228,.1);border-radius:4px;color:var(--cream);font-family:var(--sans);font-size:13px;outline:none;transition:border-color .2s}
+  .sidebar-email::placeholder{color:var(--cream-dim)}
+  .sidebar-email:focus{border-color:rgba(58,142,246,.3)}
+  .sidebar-sub-btn{width:100%;padding:9px;background:var(--blue);color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
+  .sidebar-sub-btn:hover{background:#5AA8FF}
+
+  .sub-count-box{padding:14px;background:rgba(242,237,228,.03);border:1px solid rgba(242,237,228,.06);border-radius:5px;text-align:center}
+  .sub-count-num{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--cream);display:block}
+  .sub-count-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+
+  /* FOOTER */
+  .pub-footer{border-top:1px solid rgba(242,237,228,.06);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .pub-footer-left{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(200,191,176,.35)}
+  .pub-footer-left a{color:var(--mandarina);text-decoration:none}
+  .pub-footer-links{display:flex;gap:24px}
+  .pub-footer-links a{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+  .pub-footer-links a:hover{color:var(--cream)}
+
+  @media(max-width:900px){
+    .pub-header{padding:0 20px;grid-template-columns:auto 1fr}
+    .pub-nav-left{display:none}
+    .pub-logo{justify-content:flex-start}
+    .main-layout{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .article-reader{padding:28px 20px 60px;border-right:none}
+    .issue-banner{padding:36px 20px 28px}
+    .pub-footer{padding:24px 20px;flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HEADER -->
+<header class="pub-header">
+  <nav class="pub-nav-left">
+    <a href="index.html">← Home</a>
+    <a href="nh-reader.html" class="active">Issues</a>
+    <a href="nh-about.html">About</a>
+  </nav>
+  <a href="nh-reader.html" class="pub-logo">
+    <svg width="28" height="20" viewBox="0 0 54 40" fill="none">
+      <defs><radialGradient id="aL" cx="27" cy="10" r="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3A8EF6"/><stop offset="100%" stop-color="#E8A040" stop-opacity=".5"/></radialGradient></defs>
+      <path d="M4 30 Q27 8 50 30" stroke="url(#aL)" stroke-width="1.4" fill="none"/>
+      <circle cx="4" cy="30" r="2.8" fill="#3A8EF6" opacity=".4"/><circle cx="50" cy="30" r="2.8" fill="#3A8EF6" opacity=".4"/>
+      <circle cx="19" cy="14" r="3.2" fill="#3A8EF6" opacity=".8"/><circle cx="35" cy="14" r="3.2" fill="#3A8EF6" opacity=".8"/>
+      <circle cx="27" cy="10" r="4.2" fill="#3A8EF6"/>
+      <line x1="19" y1="14" x2="27" y2="10" stroke="#F2EDE4" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+      <line x1="27" y1="10" x2="35" y2="14" stroke="#F2EDE4" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+      <circle cx="27" cy="10" r="1.8" fill="#F2EDE4"/>
+    </svg>
+    <span class="pub-logo-name">Neural Horizon</span>
+  </a>
+  <div class="pub-nav-right">
+    <a href="nh-subscribe.html" class="sub-btn-sm">Subscribe free →</a>
+  </div>
+</header>
+
+<!-- ISSUE BANNER -->
+<div class="issue-banner" id="issueBanner">
+  <div class="banner-empty" id="bannerEmpty" style="display:none">
+    <h1>First issue coming Monday.</h1>
+  </div>
+  <div id="bannerLoaded" style="display:none">
+    <div class="issue-eyebrow">
+      <span class="issue-eyebrow-dot"></span>
+      <span id="bannerNum"></span>
+      <span class="issue-eyebrow-sep">·</span>
+      <span id="bannerDate"></span>
+    </div>
+    <h1 class="issue-headline" id="bannerTitle"></h1>
+    <p class="issue-preview-text" id="bannerPreview"></p>
+    <div class="issue-tags" id="bannerTags"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-layout">
+  <article class="article-reader" id="articleReader">
+    <div class="loading" id="loadingState">
+      <div class="skeleton" style="height:18px;width:55%"></div>
+      <div class="skeleton" style="height:15px;width:100%"></div>
+      <div class="skeleton" style="height:15px;width:92%"></div>
+      <div class="skeleton" style="height:15px;width:98%"></div>
+      <div class="skeleton" style="height:15px;width:78%"></div>
+      <div class="skeleton" style="height:18px;width:48%;margin-top:24px"></div>
+      <div class="skeleton" style="height:15px;width:100%"></div>
+      <div class="skeleton" style="height:15px;width:85%"></div>
+    </div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-state-icon">◌</div>
+      <h3>Nothing here yet.</h3>
+      <p>First issue drops Monday morning</p>
+    </div>
+    <div class="article-content" id="articleContent" style="display:none"></div>
+    <div class="article-footer" id="articleFooter" style="display:none">
+      <p class="article-footer-note">
+        Neural Horizon is published every Monday by <a href="https://chispafoundry.com" style="color:var(--mandarina);border:none">Chispa Foundry</a>.
+        Written by AI, fact-checked by humans. · <a href="nh-unsubscribe.html" style="color:var(--cream-dim);border:none">Unsubscribe</a>
+      </p>
+      <div class="prev-next" id="prevNext"></div>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Subscribers</div>
+      <div class="sub-count-box">
+        <span class="sub-count-num" id="subCountDisplay">—</span>
+        <span class="sub-count-label">Active readers</span>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Archive</div>
+      <div class="archive-list" id="archiveList">
+        <div class="skeleton" style="height:58px;border-radius:5px;margin-bottom:2px"></div>
+        <div class="skeleton" style="height:58px;border-radius:5px"></div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-subscribe">
+        <p>Get every issue in your inbox. Free, always.</p>
+        <input type="email" class="sidebar-email" id="sidebarEmail" placeholder="your@email.com">
+        <button class="sidebar-sub-btn" id="sidebarBtn">Subscribe free →</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="pub-footer">
+  <div class="pub-footer-left">A <a href="https://chispafoundry.com" target="_blank">Chispa Foundry</a> product · Neural Horizon Newsletter</div>
+  <div class="pub-footer-links">
+    <a href="index.html">Home</a>
+    <a href="nh-subscribe.html">Subscribe</a>
+    <a href="nh-unsubscribe.html">Unsubscribe</a>
+    <a href="nh-about.html">About</a>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById("cursor"),ring=document.getElementById("cursorRing");
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
+(function ac(){cursor.style.left=mx+"px";cursor.style.top=my+"px";rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(ac)})();
+document.querySelectorAll("a,button").forEach(el=>{
+  el.addEventListener("mouseenter",()=>{cursor.style.width="14px";cursor.style.height="14px";ring.style.width="48px";ring.style.height="48px"});
+  el.addEventListener("mouseleave",()=>{cursor.style.width="10px";cursor.style.height="10px";ring.style.width="36px";ring.style.height="36px"});
+});
+
+// ── CONFIG — fill these in once Supabase is set up
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+const N8N_SUBSCRIBE = "https://n8n-production-dcba7.up.railway.app/webhook/subscribe";
+const SUPABASE_LIVE = false; // set to true once Supabase is configured
+
+const TAG_MAP = {"Cool Tool":"tag-tool","Skill Up":"tag-skill","Automation Spotlight":"tag-auto"};
+let allIssues = [];
+
+async function fetchFromSupabase(endpoint, params="") {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}${params}`, {
+    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+  });
+  if (!res.ok) throw new Error("Supabase error " + res.status);
+  return res.json();
+}
+
+async function loadIssues() {
+  if (!SUPABASE_LIVE) return [];
+  return fetchFromSupabase("newsletter_issues", "?select=*&order=issue_number.desc&status=eq.published");
+}
+
+async function loadSubCount() {
+  if (!SUPABASE_LIVE) return 0;
+  const data = await fetchFromSupabase("subscribers", "?select=count&status=eq.active");
+  return data?.[0]?.count || 0;
+}
+
+function renderBanner(issue) {
+  document.getElementById("bannerEmpty").style.display = "none";
+  const loaded = document.getElementById("bannerLoaded");
+  loaded.style.display = "block";
+  document.getElementById("bannerNum").textContent = "Issue #" + String(issue.issue_number).padStart(3,"0");
+  document.getElementById("bannerDate").textContent = new Date(issue.published_at).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+  document.getElementById("bannerTitle").textContent = issue.subject;
+  document.getElementById("bannerPreview").textContent = issue.preview_text || "";
+  const tagsEl = document.getElementById("bannerTags");
+  tagsEl.innerHTML = "";
+  (issue.tags || []).forEach(tag => {
+    const s = document.createElement("span");
+    s.className = "tag-pill " + (TAG_MAP[tag] || "tag-meta");
+    s.textContent = tag;
+    tagsEl.appendChild(s);
+  });
+  const r = document.createElement("span");
+  r.className = "tag-pill tag-meta"; r.textContent = "~5 min read";
+  tagsEl.appendChild(r);
+}
+
+function renderArticle(issue) {
+  document.getElementById("loadingState").style.display = "none";
+  document.getElementById("emptyState").style.display = "none";
+  const content = document.getElementById("articleContent");
+  content.innerHTML = issue.html_content || "";
+  content.style.display = "block";
+  renderBanner(issue);
+
+  const idx = allIssues.findIndex(i => i.id === issue.id);
+  const prev = allIssues[idx + 1], next = allIssues[idx - 1];
+  document.getElementById("prevNext").innerHTML =
+    `${prev ? `<a href="#" onclick="selectIssue(${prev.id});return false">← Issue #${String(prev.issue_number).padStart(3,"0")}</a>` : "<span></span>"}
+     ${next ? `<a href="#" onclick="selectIssue(${next.id});return false">Issue #${String(next.issue_number).padStart(3,"0")} →</a>` : "<span></span>"}`;
+  document.getElementById("articleFooter").style.display = "block";
+  document.querySelectorAll(".archive-item").forEach(el => el.classList.toggle("active", el.dataset.id == issue.id));
+  document.getElementById("issueBanner").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function selectIssue(id) {
+  const issue = allIssues.find(i => i.id === id);
+  if (issue) renderArticle(issue);
+}
+
+function renderArchive(issues) {
+  const list = document.getElementById("archiveList");
+  if (!issues.length) {
+    list.innerHTML = `<p style="font-family:var(--mono);font-size:10px;color:var(--cream-dim);padding:12px 4px;letter-spacing:.08em">First issue coming Monday.</p>`;
+    return;
+  }
+  list.innerHTML = issues.map((issue,i) => `
+    <a class="archive-item${i===0?" active":""}" data-id="${issue.id}" href="#" onclick="selectIssue(${issue.id});return false">
+      <div class="archive-item-num">Issue #${String(issue.issue_number).padStart(3,"0")}</div>
+      <div class="archive-item-title">${issue.subject}</div>
+      <div class="archive-item-date">${new Date(issue.published_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</div>
+    </a>`).join("");
+}
+
+(async function init() {
+  try {
+    const [issues, count] = await Promise.all([loadIssues(), loadSubCount()]);
+    allIssues = issues;
+    document.getElementById("subCountDisplay").textContent = count;
+    renderArchive(issues);
+    if (issues.length) {
+      renderArticle(issues[0]);
+    } else {
+      document.getElementById("loadingState").style.display = "none";
+      document.getElementById("emptyState").style.display = "block";
+      document.getElementById("bannerEmpty").style.display = "block";
+    }
+  } catch(e) {
+    document.getElementById("loadingState").style.display = "none";
+    document.getElementById("emptyState").style.display = "block";
+    document.getElementById("bannerEmpty").style.display = "block";
+    document.getElementById("subCountDisplay").textContent = "0";
+    renderArchive([]);
+  }
+})();
+
+// Subscribe
+document.getElementById("sidebarBtn").addEventListener("click", async function() {
+  const input = document.getElementById("sidebarEmail");
+  const email = input.value.trim();
+  if (!email || !email.includes("@")) { input.style.borderColor="var(--mandarina)"; input.focus(); setTimeout(()=>input.style.borderColor="",1500); return; }
+  this.textContent = "Subscribing…"; this.disabled = true;
+  try { await fetch(N8N_SUBSCRIBE, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,source:"reader-sidebar"})}); } catch(e){}
+  this.textContent = "✓ You're in!"; this.style.background = "var(--green)"; input.value = "";
+});
+document.getElementById("sidebarEmail").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("sidebarBtn").click(); });
+</script>
+</body>
+</html>

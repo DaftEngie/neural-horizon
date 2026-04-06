@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Neural Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400&family=Outfit:wght@300;400&display=swap">
+<style>
+  :root{--navy:#04060C;--navy-mid:#080B12;--blue:#3A8EF6;--teal:#1ABDB5;--green:#1AAA70;--mandarina:#D4581E;--amber:#E8A040;--cream:#F2EDE4;--cream-dim:#C8BFB0;--serif:"Fraunces",serif;--mono:"JetBrains Mono",monospace;--sans:"Outfit",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:var(--sans);cursor:none}
+  .cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--blue);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s}
+  .cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1px solid rgba(58,142,246,.35);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .1s ease-out,width .25s,height .25s}
+  body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.08'/%3E%3C/svg%3E");pointer-events:none;z-index:100;mix-blend-mode:screen;opacity:.5}
+  .top-bar{padding:24px 48px;border-bottom:1px solid rgba(242,237,228,.06);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;background:rgba(4,6,12,.92);backdrop-filter:blur(16px)}
+  .back-link{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+  .back-link:hover{color:var(--cream)}
+  .logo-text{font-family:var(--serif);font-size:15px;font-weight:300;color:var(--cream)}
+  .content{max-width:760px;margin:0 auto;padding:80px 48px 120px}
+  .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--blue)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,5vw,60px);line-height:1.1;color:var(--cream);margin-bottom:16px}
+  h1 em{font-style:italic;color:rgba(242,237,228,.4)}
+  .lead{font-family:var(--sans);font-size:18px;font-weight:300;line-height:1.8;color:var(--cream-dim);margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid rgba(242,237,228,.06)}
+  h2{font-family:var(--serif);font-weight:300;font-size:26px;color:var(--cream);margin:48px 0 16px}
+  p{font-family:var(--sans);font-size:16px;font-weight:300;line-height:1.8;color:var(--cream-dim);margin-bottom:18px}
+  .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:32px 0}
+  .fact-card{padding:24px;background:rgba(8,11,18,.6);border:1px solid rgba(242,237,228,.06);border-radius:6px}
+  .fact-label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  .fact-value{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--cream);margin-bottom:4px}
+  .fact-desc{font-family:var(--sans);font-size:13px;font-weight:300;color:var(--cream-dim)}
+  .cta-strip{margin-top:56px;padding:32px;background:rgba(58,142,246,.06);border:1px solid rgba(58,142,246,.12);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .cta-strip p{font-family:var(--sans);font-size:15px;font-weight:300;color:var(--cream-dim);margin:0}
+  .cta-btn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--cream);padding:12px 24px;border-radius:4px;text-decoration:none;white-space:nowrap;transition:background .2s}
+  .cta-btn:hover{background:var(--blue);color:#fff}
+  footer{padding:28px 48px;border-top:1px solid rgba(242,237,228,.05);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer a{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(200,191,176,.35);text-decoration:none;transition:color .2s;margin:0 10px}
+  footer a:hover{color:var(--cream-dim)}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="top-bar">
+  <a href="nh-reader.html" class="back-link">← Back to issues</a>
+  <span class="logo-text">Neural Horizon</span>
+  <a href="nh-subscribe.html" class="back-link">Subscribe free →</a>
+</div>
+<div class="content">
+  <div class="eyebrow">About</div>
+  <h1>Built by the people<br><em>tired of AI hype.</em></h1>
+  <p class="lead">Neural Horizon is a free weekly newsletter for corporate professionals who want practical AI knowledge without the noise. Three sections, five minutes, every Monday morning.</p>
+
+  <h2>What we cover</h2>
+  <p>Every issue has exactly three things: a cool tool doing real work this week, a practical skill or prompt technique you can use today, and an automation case study with real numbers. Nothing more, nothing less.</p>
+  <p>We write about AI the way a smart colleague would explain it — practically, specifically, and without pretending everything is going to change the world by Tuesday.</p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <div class="fact-label">Cadence</div>
+      <div class="fact-value">Every Monday</div>
+      <div class="fact-desc">9am CT. In your inbox before the week starts.</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Read time</div>
+      <div class="fact-value">~5 minutes</div>
+      <div class="fact-desc">Three sections. Dense but readable.</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Price</div>
+      <div class="fact-value">Free</div>
+      <div class="fact-desc">No paid tier. No paywalled content. Ever.</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Written by</div>
+      <div class="fact-value">AI + humans</div>
+      <div class="fact-desc">Claude writes, we fact-check and publish.</div>
+    </div>
+  </div>
+
+  <h2>Who makes it</h2>
+  <p>Neural Horizon is a <a href="https://chispafoundry.com" target="_blank" style="color:var(--mandarina);text-decoration:none;border-bottom:1px solid rgba(212,88,30,.3)">Chispa Foundry</a> product. We're a small AI studio based in Austin, TX and Mexico City. Our motto is "if there is no solution, we build it."</p>
+  <p>Neural Horizon runs on Autopilot — our own newsletter automation pipeline built on n8n and Claude. We built it because we were frustrated with platforms that paywall every useful feature. This newsletter is us using our own product.</p>
+
+  <h2>Technology</h2>
+  <p>Every Monday, our pipeline scans eight high-signal AI sources, scores each article with Claude Haiku, writes the full issue with Claude Sonnet, runs a quality check pass, and delivers to every subscriber via Resend. The whole thing runs without human intervention.</p>
+  <p>If you want the same system for your own newsletter, that's <a href="index.html" style="color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(58,142,246,.3)">Autopilot</a>.</p>
+
+  <div class="cta-strip">
+    <p>Get every issue in your inbox. Free, always.</p>
+    <a href="nh-subscribe.html" class="cta-btn">Subscribe free →</a>
+  </div>
+</div>
+<footer>
+  <div>
+    <a href="nh-reader.html">Issues</a>
+    <a href="nh-subscribe.html">Subscribe</a>
+    <a href="nh-unsubscribe.html">Unsubscribe</a>
+  </div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="https://chispafoundry.com" target="_blank">Chispa Foundry</a>
+  </div>
+</footer>
+<script>
+const cursor=document.getElementById("cursor"),ring=document.getElementById("cursorRing");
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
+(function ac(){cursor.style.left=mx+"px";cursor.style.top=my+"px";rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(ac)})();
+document.querySelectorAll("a,button").forEach(el=>{
+  el.addEventListener("mouseenter",()=>{cursor.style.width="14px";cursor.style.height="14px"});
+  el.addEventListener("mouseleave",()=>{cursor.style.width="10px";cursor.style.height="10px"});
+});
+</script>
+</body>
+</html>

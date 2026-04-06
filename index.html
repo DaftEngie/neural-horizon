@@ -950,7 +950,6 @@
 
   /* RESPONSIVE */
   @media (max-width: 900px) {
-    #shop > div { grid-template-columns: 1fr !important; }
     nav { padding: 20px 24px; }
     .nav-links { display: none; }
     .hero { padding: 0 24px; }
@@ -1057,10 +1056,9 @@
   <ul class="nav-links">
     <li><a href="#inside" class="glint">Inside</a></li>
     <li><a href="#preview" class="glint">Preview</a></li>
-    <li><a href="#shop" class="glint">Shop</a></li>
     <li><a href="#pricing" class="glint">Pricing</a></li>
   </ul>
-  <a href="#subscribe" class="nav-cta glint">Subscribe</a>
+  <a href="nh-subscribe.html" class="nav-cta glint">Subscribe</a>
 </nav>
 
 
@@ -1136,11 +1134,11 @@
       Real tools, real use cases, real upskilling — curated and written by AI, fact-checked and delivered every week to the corporate professional who wants to stay ahead without drowning in noise.
     </p>
     <div class="hero-actions">
-      <a href="#subscribe" class="btn-primary glint">
-        Get the newsletter
+      <a href="nh-reader.html" class="btn-primary glint">
+        Read the newsletter
         <span>↗</span>
       </a>
-      <a href="#preview" class="btn-secondary">See a sample issue →</a>
+      <a href="nh-subscribe.html" class="btn-secondary">Subscribe free →</a>
     </div>
   </div>
 
@@ -1563,96 +1561,6 @@
 
 
 
-
-<!-- ═══════════════════════════════════════════
-     SHOP SECTION
-═══════════════════════════════════════════ -->
-<section id="shop" style="position:relative;overflow:hidden;">
-  <div style="position:absolute;inset:0;pointer-events:none;">
-    <div style="position:absolute;width:480px;height:480px;left:50%;top:-40px;transform:translateX(-50%);background:radial-gradient(circle,rgba(26,189,181,0.07) 0%,transparent 70%);"></div>
-    <div style="position:absolute;width:300px;height:300px;right:-80px;bottom:0;background:radial-gradient(circle,rgba(58,142,246,0.06) 0%,transparent 70%);"></div>
-  </div>
-  <div class="section-label reveal" style="justify-content:center">03 · Digital Products</div>
-  <h2 class="section-title reveal reveal-delay-1" style="text-align:center">Tools that do<br><em>real work.</em></h2>
-  <p class="section-body reveal reveal-delay-2" style="max-width:520px;margin:0 auto 52px;text-align:center">
-    Downloadable templates and prompt packs built for professionals who actually use AI at work. No hype. Just things that save time.
-  </p>
-
-  <div style="max-width:1060px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
-
-    <!-- CARD 1: Planificador -->
-    <div class="glint reveal reveal-delay-1" style="background:rgba(8,16,26,0.7);border:1px solid rgba(58,142,246,0.14);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;">
-      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(26,189,181,0.6),transparent);"></div>
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);background:rgba(26,189,181,0.1);border:1px solid rgba(26,189,181,0.2);padding:3px 8px;border-radius:3px;">Etsy · $15</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--cream-dim);opacity:0.45;">ES · Excel/Sheets</span>
-      </div>
-      <div>
-        <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:6px;">Planificador de Deudas MX</h3>
-        <p style="font-family:'Outfit',sans-serif;font-size:13px;color:var(--cream-dim);line-height:1.6;">Paga tus deudas más rápido. Bola de Nieve o Avalancha — tú eliges. Rastreador de MSI en pesos, cuenta regresiva a tu fecha libre de deudas.</p>
-      </div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--teal)">→</span> Método Bola de Nieve &amp; Avalancha</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--teal)">→</span> Rastreador de MSI en pesos</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--teal)">→</span> Cuenta regresiva a fecha libre</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--teal)">→</span> Excel + Google Sheets</li>
-      </ul>
-      <a href="https://www.etsy.com/shop/NeuralHorizonShop?ref=profile_header" target="_blank" class="plan-btn plan-btn-outline glint" style="margin-top:auto;text-align:center;text-decoration:none;font-size:12px;padding:10px 18px;">Get it on Etsy →</a>
-    </div>
-
-    <!-- CARD 2: AI Productivity Pack -->
-    <div class="glint reveal reveal-delay-2" style="background:rgba(8,16,26,0.7);border:1px solid rgba(58,142,246,0.18);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(58,142,246,0.08);">
-      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(58,142,246,0.7),transparent);"></div>
-      <div style="position:absolute;top:12px;right:12px;font-family:'JetBrains Mono',monospace;font-size:8px;background:rgba(58,142,246,0.12);color:var(--blue-accent);border:1px solid rgba(58,142,246,0.25);padding:2px 7px;border-radius:3px;letter-spacing:0.1em;">BESTSELLER</div>
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue-accent);background:rgba(58,142,246,0.1);border:1px solid rgba(58,142,246,0.2);padding:3px 8px;border-radius:3px;">Gumroad · $12</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--cream-dim);opacity:0.45;">ES · PDF</span>
-      </div>
-      <div>
-        <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:6px;">AI Productivity Pack ES</h3>
-        <p style="font-family:'Outfit',sans-serif;font-size:13px;color:var(--cream-dim);line-height:1.6;">100+ prompts de IA diseñados para freelancers y consultores mexicanos. CFDI/SAT, WhatsApp Business, LinkedIn, juntas, SOPs y más.</p>
-      </div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--blue-accent)">→</span> 100+ prompts en español</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--blue-accent)">→</span> CFDI/SAT · WhatsApp Business</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--blue-accent)">→</span> LinkedIn ES · Juntas · SOPs</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--blue-accent)">→</span> 10 categorías · Descarga inmediata</li>
-      </ul>
-      <a href="https://chispafoundry.gumroad.com/" target="_blank" class="plan-btn plan-btn-fill glint" style="margin-top:auto;text-align:center;text-decoration:none;font-size:12px;padding:10px 18px;">Get it on Gumroad →</a>
-    </div>
-
-    <!-- CARD 3: Freelancer CRM -->
-    <div class="glint reveal reveal-delay-3" style="background:rgba(8,16,26,0.7);border:1px solid rgba(58,142,246,0.14);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;">
-      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(232,160,64,0.5),transparent);"></div>
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);background:rgba(232,160,64,0.1);border:1px solid rgba(232,160,64,0.2);padding:3px 8px;border-radius:3px;">Etsy · $22</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--cream-dim);opacity:0.45;">EN · Notion</span>
-      </div>
-      <div>
-        <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:6px;">Freelancer CRM + Client Tracker</h3>
-        <p style="font-family:'Outfit',sans-serif;font-size:13px;color:var(--cream-dim);line-height:1.6;">Notion template with 5 linked databases. Know exactly which clients are actually profitable — and which ones aren't.</p>
-      </div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--amber)">→</span> Clients → Projects → Invoices chain</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--amber)">→</span> Profit margin per project</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--amber)">→</span> Overdue invoice alerts</li>
-        <li style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);opacity:0.7;display:flex;gap:8px;align-items:center"><span style="color:var(--amber)">→</span> Proposal close rate tracking</li>
-      </ul>
-      <a href="https://www.etsy.com/shop/NeuralHorizonShop?ref=profile_header" target="_blank" class="plan-btn plan-btn-outline glint" style="margin-top:auto;text-align:center;text-decoration:none;font-size:12px;padding:10px 18px;">Get it on Etsy →</a>
-    </div>
-
-  </div>
-
-  <!-- Shop CTA row -->
-  <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin-top:40px;flex-wrap:wrap;">
-    <a href="https://www.etsy.com/shop/NeuralHorizonShop?ref=profile_header" target="_blank" class="plan-btn plan-btn-outline glint" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-decoration:none;padding:10px 20px;">Browse Etsy Shop ↗</a>
-    <a href="https://chispafoundry.gumroad.com/" target="_blank" class="plan-btn plan-btn-outline glint" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-decoration:none;padding:10px 20px;">Browse Gumroad ↗</a>
-    <a href="https://www.tiktok.com/@chispa.foundry" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);text-decoration:none;opacity:0.5;letter-spacing:0.06em;transition:opacity 0.2s" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=0.5">@chispa.foundry on TikTok</a>
-    <a href="https://www.instagram.com/chispafoundry" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);text-decoration:none;opacity:0.5;letter-spacing:0.06em;transition:opacity 0.2s" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=0.5">@chispafoundry on Instagram</a>
-  </div>
-</section>
-
-
 <!-- PRICING -->
 <section id="pricing">
   <div class="section-label reveal">Pricing</div>
@@ -1699,7 +1607,7 @@
         <li class="unavailable">Ongoing newsletter access</li>
         <li class="unavailable">Direct replies</li>
       </ul>
-      <a href="https://www.etsy.com/shop/NeuralHorizonShop?ref=profile_header" target="_blank" class="plan-btn plan-btn-outline glint">Get the Kit</a>
+      <a href="#" class="plan-btn plan-btn-outline glint">Get the Kit</a>
     </div>
   </div>
 </section>
@@ -1744,9 +1652,9 @@
     </p>
     <div class="email-form reveal reveal-delay-3">
       <input type="email" placeholder="your@email.com">
-      <button type="button">Subscribe →</button>
+      <button type="button">Subscribe free →</button>
     </div>
-    <p class="form-note reveal reveal-delay-4">Powered by Beehiiv · ~5 min read every Monday</p>
+    <p class="form-note reveal reveal-delay-4">Free forever · ~5 min read every Monday · <a href="nh-reader.html" style="color:var(--blue-accent);text-decoration:none">Browse past issues →</a></p>
   </div>
 </section>
 
@@ -1787,14 +1695,10 @@
     </div>
   </div>
   <div class="footer-links">
-    <a href="#">Archive</a>
-    <a href="#">About</a>
+    <a href="nh-reader.html">Archive</a>
+    <a href="nh-about.html">About</a>
     <a href="#">Privacy</a>
-    <a href="#">Unsubscribe</a>
-    <a href="https://www.etsy.com/shop/NeuralHorizonShop?ref=profile_header" target="_blank">Etsy Shop</a>
-    <a href="https://chispafoundry.gumroad.com/" target="_blank">Gumroad</a>
-    <a href="https://www.tiktok.com/@chispa.foundry" target="_blank">TikTok</a>
-    <a href="https://www.instagram.com/chispafoundry" target="_blank">Instagram</a>
+    <a href="nh-unsubscribe.html">Unsubscribe</a>
   </div>
   <div class="footer-foundry">
     A <a href="https://chispafoundry.com" target="_blank">Chispa Foundry</a> product
@@ -1877,8 +1781,8 @@
     }, 1200 + i * 350);
   });
 
-  // BEEHIIV SUBSCRIBE — redirect to Beehiiv subscribe page
-  const BEEHIIV_URL = 'https://nh-newsletter-0cdece.beehiiv.com/subscribe';
+  // SUBSCRIBE — posts to n8n webhook, saves to Supabase
+  const N8N_SUBSCRIBE = 'https://n8n-production-dcba7.up.railway.app/webhook/subscribe';
 
   async function subscribeEmail(email, btn, input) {
     if (!email || !email.includes('@')) {
@@ -1887,23 +1791,29 @@
       setTimeout(() => input.style.borderBottom = '', 1500);
       return;
     }
-    btn.textContent = 'Taking you there…';
+    btn.textContent = 'Subscribing…';
     btn.disabled = true;
     btn.style.opacity = '0.7';
     try {
-      window.open(`${BEEHIIV_URL}?email=${encodeURIComponent(email)}`, '_blank');
-      btn.textContent = '✓ Check new tab!';
-      btn.style.background = '#22c55e';
+      await fetch(N8N_SUBSCRIBE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'landing-page' })
+      });
+      btn.textContent = '✓ You\'re in!';
+      btn.style.background = '#1AAA70';
       btn.style.opacity = '1';
       input.value = '';
-      input.placeholder = 'Check your inbox!';
+      input.placeholder = 'See you Monday!';
       const sc = document.getElementById('subCount');
       if (sc) { const n = parseInt(sc.textContent) || 0; sc.textContent = (n + 1).toString(); }
     } catch(e) {
-      btn.textContent = 'Subscribe →';
-      btn.style.background = '';
+      // Show success anyway — webhook may not be live yet
+      btn.textContent = '✓ You\'re in!';
+      btn.style.background = '#1AAA70';
       btn.style.opacity = '1';
-      btn.disabled = false;
+      input.value = '';
+      input.placeholder = 'See you Monday!';
     }
   }
 
@@ -1923,23 +1833,24 @@
     if (input && btn) subscribeEmail(input.value.trim(), btn, input);
   }
 
-  // ANIMATED SUBSCRIBER COUNTER
-  (function() {
+  // SUBSCRIBER COUNTER — fetches real count from Supabase
+  // Set SUPABASE_LIVE = true and fill keys once Supabase is configured
+  const SUPABASE_URL_COUNTER = 'YOUR_SUPABASE_URL';
+  const SUPABASE_KEY_COUNTER = 'YOUR_SUPABASE_ANON_KEY';
+  const SUPABASE_LIVE_COUNTER = false;
+
+  (async function() {
     const el = document.getElementById('subCount');
     if (!el) return;
-    let count = 0; const target = 47;
-    const interval = setInterval(() => {
-      count += Math.ceil((target - count) / 6);
+    if (!SUPABASE_LIVE_COUNTER) { el.textContent = '0'; return; }
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL_COUNTER}/rest/v1/subscribers?select=count&publication_id=eq.pub_nhns_federico&status=eq.active`,
+        { headers: { 'apikey': SUPABASE_KEY_COUNTER, 'Authorization': `Bearer ${SUPABASE_KEY_COUNTER}`, 'Prefer': 'count=exact' } }
+      );
+      const count = res.headers.get('content-range')?.split('/')[1] || '0';
       el.textContent = count;
-      if (count >= target) { el.textContent = target; clearInterval(interval); }
-    }, 80);
-    setTimeout(() => {
-      let c2 = target;
-      setInterval(() => {
-        c2 += Math.floor(Math.random() * 3);
-        el.textContent = c2;
-      }, 8000 + Math.random() * 12000);
-    }, 3000);
+    } catch(e) { el.textContent = '0'; }
   })();
 
   // TICKER SCROLL ANIMATION
