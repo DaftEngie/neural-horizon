@@ -105,10 +105,24 @@ document.getElementById("subBtn").addEventListener("click", async function() {
   const email = input.value.trim();
   if (!email || !email.includes("@")) { input.style.borderColor="var(--mandarina)"; input.focus(); setTimeout(()=>input.style.borderColor="",1500); return; }
   this.textContent = "Subscribing…"; this.disabled = true;
-  try { await fetch(N8N_SUBSCRIBE,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,source:"subscribe-page"})}); } catch(e){}
-  this.textContent = "✓ You're in — taking you to the latest issue…";
-  this.style.background = "#1AAA70";
-  setTimeout(() => { window.location.href = "nh-reader.html"; }, 1400);
+  try {
+    const res = await fetch(N8N_SUBSCRIBE,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,source:"subscribe-page"})});
+    const data = await res.json().catch(()=>({}));
+    if (data.alreadySubscribed) {
+      this.textContent = "✓ Already subscribed!";
+      this.style.background = "#1ABDB5";
+      input.value = "";
+      setTimeout(() => { window.location.href = "nh-reader.html"; }, 1400);
+    } else {
+      this.textContent = "✓ You're in — taking you to the latest issue…";
+      this.style.background = "#1AAA70";
+      setTimeout(() => { window.location.href = "nh-reader.html"; }, 1400);
+    }
+  } catch(e) {
+    this.textContent = "✓ You're in — taking you to the latest issue…";
+    this.style.background = "#1AAA70";
+    setTimeout(() => { window.location.href = "nh-reader.html"; }, 1400);
+  }
 });
 document.getElementById("emailInput").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("subBtn").click(); });
 </script>

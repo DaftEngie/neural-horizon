@@ -1054,11 +1054,12 @@
     </div>
   </a>
   <ul class="nav-links">
-    <li><a href="#inside" class="glint">Inside</a></li>
-    <li><a href="#preview" class="glint">Preview</a></li>
-    <li><a href="#pricing" class="glint">Pricing</a></li>
+    <li><a href="nh-reader.html" class="glint">Issues</a></li>
+    <li><a href="nh-reader.html" class="glint">Archive</a></li>
+    <li><a href="#pricing" class="glint">Autopilot</a></li>
+    <li><a href="nh-about.html" class="glint">About</a></li>
   </ul>
-  <a href="nh-subscribe.html" class="nav-cta glint">Subscribe</a>
+  <a href="nh-subscribe.html" class="nav-cta glint">Subscribe free</a>
 </nav>
 
 
@@ -1066,7 +1067,7 @@
 <div style="background:rgba(58,142,246,0.07);border-bottom:1px solid rgba(58,142,246,0.12);padding:10px 48px;display:flex;align-items:center;gap:14px;position:relative;z-index:400;">
   <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-accent);letter-spacing:0.15em;text-transform:uppercase;background:rgba(58,142,246,0.15);padding:3px 8px;border-radius:3px;">Live</span>
   <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cream-dim);letter-spacing:0.05em;" id="tickerText">Issue #01 just dropped — "The Invisible Toolbox: 3 AI tools doing serious work in plain sight"</span>
-  <a href="#preview" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue-accent);text-decoration:none;margin-left:auto;white-space:nowrap;letter-spacing:0.05em;" class="glint">Read it →</a>
+  <a href="nh-reader.html" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue-accent);text-decoration:none;margin-left:auto;white-space:nowrap;letter-spacing:0.05em;" class="glint">Read it →</a>
 </div>
 
 <!-- HERO -->
@@ -1795,26 +1796,34 @@
     btn.disabled = true;
     btn.style.opacity = '0.7';
     try {
-      await fetch(N8N_SUBSCRIBE, {
+      const res = await fetch(N8N_SUBSCRIBE, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source: 'landing-page' })
       });
-      btn.textContent = '✓ Taking you to the latest issue…';
-      btn.style.background = '#1AAA70';
-      btn.style.opacity = '1';
-      input.value = '';
-      input.placeholder = 'See you Monday!';
-      const sc = document.getElementById('subCount');
-      if (sc) { const n = parseInt(sc.textContent) || 0; sc.textContent = (n + 1).toString(); }
-      setTimeout(() => { window.location.href = 'nh-reader.html'; }, 1200);
+      const data = await res.json().catch(() => ({}));
+      if (data.alreadySubscribed) {
+        btn.textContent = '✓ Already subscribed!';
+        btn.style.background = 'var(--teal)';
+        btn.style.opacity = '1';
+        input.value = '';
+        input.placeholder = 'Check your inbox for past issues.';
+        setTimeout(() => { window.location.href = 'nh-reader.html'; }, 1400);
+      } else {
+        btn.textContent = '✓ Taking you to the latest issue…';
+        btn.style.background = '#1AAA70';
+        btn.style.opacity = '1';
+        input.value = '';
+        input.placeholder = 'See you Monday!';
+        const sc = document.getElementById('subCount');
+        if (sc) { const n = parseInt(sc.textContent) || 0; sc.textContent = (n + 1).toString(); }
+        setTimeout(() => { window.location.href = 'nh-reader.html'; }, 1200);
+      }
     } catch(e) {
-      // Show success anyway — webhook may not be live yet
       btn.textContent = '✓ Taking you to the latest issue…';
       btn.style.background = '#1AAA70';
       btn.style.opacity = '1';
       input.value = '';
-      input.placeholder = 'See you Monday!';
       setTimeout(() => { window.location.href = 'nh-reader.html'; }, 1200);
     }
   }
